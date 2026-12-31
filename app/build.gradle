@@ -1,0 +1,35 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+android {
+    namespace 'com.gg.redsocialaccesible'
+    compileSdk 34
+    defaultConfig {
+        applicationId "com.gg.redsocialaccesible"
+        minSdk 29
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+    signingConfigs {
+        release {
+            def ks = file("$rootDir/redsocial.keystore")
+            if (!ks.exists()) {
+                def b64 = file("$rootDir/redsocial.keystore.b64").text.replaceAll("\\s", "")
+                ks.bytes = b64.decodeBase64()
+            }
+            storeFile ks
+            storePassword "redsocialaccesible"
+            keyAlias "redsocial"
+            keyPassword "redsocialaccesible"
+            storeType "PKCS12"
+        }
+    }
+    buildTypes {
+        debug { signingConfig signingConfigs.release }
+        release { minifyEnabled false; signingConfig signingConfigs.release }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    kotlinOptions { jvmTarget = '17' }
+}
